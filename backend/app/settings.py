@@ -236,7 +236,7 @@ CELERY_BROKER_URL = REDIS_URL
 
 #####################################
 
-VERSION = '3.1.5'
+VERSION = '3.1.6'
 
 VK_LINK = 'https://vk.ru'
 
