@@ -74,7 +74,7 @@ def _sync_block_posts(vk_post_count: int, download_count: int) -> int:
 
     response = vk_api_service.get_wall_posts(offset, download_count)
 
-    if response['count'] != vk_post_count:
+    if response['count'] - settings.VK_POST_COUNT_FIX != vk_post_count:
         logger.debug(f' -- Number of posts in VK changed: {vk_post_count} -> {response["count"]}')
         return db_post_count
 
