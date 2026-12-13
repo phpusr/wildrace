@@ -36,6 +36,9 @@ GETTING_USER_INTERVAL = 0.3
 PUBLISHING_COMMENT_INTERVAL = 0.3
 """Interval between comment publishing in seconds"""
 
+VK_POST_COUNT_FIX = 14
+"""Исправление количества постов, разъехалось по какой-то причине"""
+
 logger = logging.getLogger(__name__)
 
 
@@ -45,7 +48,7 @@ def sync_posts():
 
     need_sync = True
     while need_sync:
-        vk_post_count = vk_api_service.get_wall_posts(0, 1)['count']
+        vk_post_count = vk_api_service.get_wall_posts(0, 1)['count'] - VK_POST_COUNT_FIX
         db_post_count = _sync_block_posts(vk_post_count, DOWNLOAD_POST_COUNT)
         logger.debug(f'>> Downloaded (after sync): {db_post_count}/{vk_post_count}')
 
