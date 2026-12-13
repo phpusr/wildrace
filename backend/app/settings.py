@@ -254,3 +254,6 @@ GOOGLE_ANALYTICS_ID = os.getenv('GOOGLE_ANALYTICS_ID', '0')
 WS_MAIN_GROUP_NAME = 'main'
 
 GDRIVE_FOLDER_ID = '18iiaBOFZAe0bH10sl_eO7OwHgV3HKEnx'
+
+# Исправление количества постов, разъехалось по какой-то причине
+VK_POST_COUNT_FIX = int(os.getenv('VK_POST_COUNT_FIX', '0'))
