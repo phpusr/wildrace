@@ -16,6 +16,7 @@ services:
       - REDIS_URL=redis://redis:6379
       - GOOGLE_ANALYTICS_ID=${GOOGLE_ANALYTICS_ID}
       - SENTRY_BACKEND_DSN=${SENTRY_BACKEND_DSN}
+      - VK_POST_COUNT_FIX=${VK_POST_COUNT_FIX}
     volumes:
       - ./data/db:/app/data
     depends_on:
